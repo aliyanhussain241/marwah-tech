@@ -51,8 +51,9 @@ export default function ProjectCover({
         background:
           project?.gradient || "linear-gradient(135deg, #071A2F, #1769FF)",
       }}
-      role="img"
-      aria-label={`${project?.title || "Project"} preview`}
+      role={alt === "" ? undefined : "img"}
+      aria-hidden={alt === "" || undefined}
+      aria-label={alt === "" ? undefined : project?.title || "Project"}
     >
       <div className="project-cover-fallback__monogram">{initials}</div>
       {(project?.categoryLabel || project?.category) && (

@@ -103,9 +103,9 @@ export default function Contact() {
       {/* Hero */}
       <section className="contact-hero">
         <div className="container" style={{ textAlign: "center" }}>
-          <span className="eyebrow fade-up">Get in Touch</span>
-          <h1 className="contact-hero__title fade-up-1">Let's Build Something That Works for Your Business</h1>
-          <p className="contact-hero__sub fade-up-2">
+          <span className="eyebrow">Get in Touch</span>
+          <h1 className="contact-hero__title">Let's Build Something That Works for Your Business</h1>
+          <p className="contact-hero__sub">
             Tell us about your business, project or the manual bottlenecks you're trying to eliminate.
             Our team will guide you to the right solution.
           </p>
@@ -342,7 +342,7 @@ export default function Contact() {
                       <span>{f.q}</span>
                       <span className="faq__arrow">{openFaq === i ? "−" : "+"}</span>
                     </button>
-                    {openFaq === i && <p className="faq__answer fade-up">{f.a}</p>}
+                    {openFaq === i && <p className="faq__answer">{f.a}</p>}
                   </div>
                 ))}
               </div>

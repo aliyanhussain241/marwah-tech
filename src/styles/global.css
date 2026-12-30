@@ -12,7 +12,7 @@
   --bg-alt:      #EEF3F9;
   --text:        #52606D;
   --text-dark:   #1A2633;
-  --text-light:  #7C8C9B;
+  --text-light:  #475569;
   --border:      #DDE5EE;
   --shadow-sm:   0 2px 8px rgba(7,26,47,0.07);
   --shadow-md:   0 8px 28px rgba(7,26,47,0.10);
@@ -31,7 +31,7 @@
 /* ===== RESET ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-padding-block: 80px 88px; }
 
 body {
   background: var(--white);
@@ -84,7 +84,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: #124cba;
   background: var(--blue-pale);
   padding: 5px 14px;
   border-radius: 999px;
@@ -123,7 +123,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
 }
 
-.card:hover {
+a.card:hover {
   box-shadow: var(--shadow-md);
   transform: translateY(-4px);
   border-color: #C8D8EE;
@@ -185,61 +185,20 @@ select:focus-visible {
 
 ::selection { background: var(--blue); color: var(--white); }
 
-/* ===== FADE-UP & SHIMMER ANIMATION ===== */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes reveal-content {
+  from { opacity: .84; }
+  to { opacity: 1; }
 }
 
-@keyframes pulse-slow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.03); }
-}
-
-@keyframes float-subtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.fade-up { animation: fade-up 0.6s var(--ease) both; }
-.fade-up-1 { animation: fade-up 0.6s 0.1s var(--ease) both; }
-.fade-up-2 { animation: fade-up 0.6s 0.2s var(--ease) both; }
-.fade-up-3 { animation: fade-up 0.6s 0.3s var(--ease) both; }
-.float-element { animation: float-subtle 4s ease-in-out infinite; }
-
-/* ===== SCROLL REVEAL ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-}
-
-.reveal--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .fade-up,
-  .fade-up-1,
-  .fade-up-2,
-  .fade-up-3,
-  .float-element {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
+  .reveal--visible:not(:has(a, button, input, select, textarea, [tabindex])) {
+    animation: reveal-content 240ms ease-out;
   }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+}
+
+@media (prefers-reduced-motion: reduce), (any-pointer: coarse), (max-width: 1023px) {
+  a.card:hover { transform: none; }
+  .card { transition: none; }
 }
 
 /* ===== DIVIDER ===== */

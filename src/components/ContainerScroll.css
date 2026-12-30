@@ -1,120 +1,16 @@
-/* ===== CONTAINER SCROLL SHOWCASE ===== */
 .cs-section {
   background: var(--bg);
-  overflow-x: clip;
-  padding: 64px 0 80px;
-}
-
-.cs-outer {
-  min-height: 120vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 0;
-  position: relative;
-}
-
-.cs-stage {
-  width: 100%;
-  max-width: 1024px;
-  margin: 0 auto;
-  padding: 32px 0;
-  perspective: 1000px;
-}
-
-.cs-header {
-  max-width: 720px;
-  margin: 0 auto 36px;
+  padding: clamp(48px, 6vw, 80px) 0;
   text-align: center;
-  will-change: transform;
 }
 
-.cs-heading {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4.2vw, 48px);
-  line-height: 1.15;
-  color: var(--navy);
-  margin-top: 8px;
-}
-
-.cs-heading-accent {
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.cs-card {
-  width: 100%;
-  max-width: 1000px;
-  height: 26rem;
-  margin: 0 auto;
-  padding: 8px;
-  border: 4px solid rgba(255, 255, 255, 0.18);
-  border-radius: 26px;
-  background: var(--navy-mid);
-  box-shadow:
-    0 0 rgba(0, 0, 0, 0.3),
-    0 9px 20px rgba(0, 0, 0, 0.29),
-    0 37px 37px rgba(0, 0, 0, 0.26),
-    0 84px 50px rgba(0, 0, 0, 0.15),
-    0 149px 60px rgba(0, 0, 0, 0.04),
-    0 233px 65px rgba(0, 0, 0, 0.01);
-  transform-origin: center top;
-  will-change: transform;
-}
-
-.cs-screen {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--navy);
-}
-
+.showcase-figure { max-width: 1000px; margin: auto; }
+.cs-heading { font-size: clamp(28px, 4vw, 44px); margin: 0 auto 32px; }
+.cs-heading-accent { color: #124cba; }
 .cs-screen__img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-  display: block;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
 }
-
-.cs-cta {
-  text-align: center;
-  margin-top: 24px;
-}
-
-@media (min-width: 769px) {
-  .cs-section {
-    padding: 80px 0 96px;
-  }
-
-  .cs-outer {
-    min-height: 150vh;
-    padding: 40px 0;
-  }
-
-  .cs-stage {
-    padding: 48px 0;
-  }
-
-  .cs-card {
-    height: 36rem;
-    padding: 20px;
-    border-radius: 30px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cs-outer {
-    min-height: auto;
-    padding: 16px 0;
-  }
-
-  .cs-header,
-  .cs-card {
-    transform: none !important;
-    will-change: auto;
-  }
-}
+.cs-cta { margin-top: 32px; }

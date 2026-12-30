@@ -3,14 +3,10 @@ import { useEffect, useRef, useState } from "react";
 export default function Reveal({
   children,
   className = "",
-  delay = 0,
   as: Tag = "div",
 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (visible) return;
@@ -40,7 +36,6 @@ export default function Reveal({
     <Tag
       ref={ref}
       className={`reveal ${visible ? "reveal--visible" : ""} ${className}`.trim()}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
     </Tag>

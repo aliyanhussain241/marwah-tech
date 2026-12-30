@@ -33,7 +33,7 @@ export default function ProjectModal({ project, onClose }) {
       aria-labelledby="modal-project-title"
     >
       <div
-        className="project-modal__content glass-card fade-up"
+        className="project-modal__content glass-card"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}

@@ -1,14 +1,9 @@
-import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
-import Reveal from "../components/Reveal";
 import ContainerScroll from "../components/ContainerScroll";
 import ProvablyHero from "../components/ProvablyHero/ProvablyHero";
 import Button from "../components/ui/Button";
+import ProjectsDealSection from "../components/ProjectsDealSection";
 import "./Home.css";
-
-const ProjectsDealSection = lazy(() =>
-  import("../components/ProjectsDealSection")
-);
 
 const services = [
   {
@@ -111,7 +106,7 @@ export default function Home() {
             <h2>Solutions Designed to Move Your Business Forward</h2>
             <p>From your first corporate website to a complete enterprise management system, we create technology that helps you operate more efficiently.</p>
           </div>
-          <Reveal className="services__grid">
+          <div className="services__grid">
             {services.map((s) => (
               <div className="service-card card" key={s.id} id={`service-card-${s.id}`}>
                 <div className="service-card__header">
@@ -130,7 +125,7 @@ export default function Home() {
                 <Link to="/contact" className="service-card__cta">{s.cta}</Link>
               </div>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -142,7 +137,7 @@ export default function Home() {
             <h2>Technology Built Around Your Business</h2>
             <p>We don't just build software. We understand the problem first, then create a practical digital solution around it.</p>
           </div>
-          <Reveal className="grid-4">
+          <div className="grid-4">
             {whyCards.map((c) => (
               <div className="why-card card" key={c.num} id={`why-card-${c.num}`}>
                 <span className="why-card__num">{c.num}</span>
@@ -150,7 +145,7 @@ export default function Home() {
                 <p className="why-card__text">{c.text}</p>
               </div>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -220,8 +215,8 @@ export default function Home() {
               src="/projects/pakerp.webp"
               alt="PakERP-Lite 2.0 custom ERP dashboard showing inventory, sales, and automated daily records"
               className="cs-screen__img"
-              width={1200}
-              height={750}
+              width={1400}
+              height={695}
               loading="lazy"
               decoding="async"
             />
@@ -235,17 +230,7 @@ export default function Home() {
       </section>
 
       {/* ===== FEATURED PROJECTS CARD DEAL ===== */}
-      <Suspense
-        fallback={
-          <section
-            id="projects-preview"
-            style={{ minHeight: "100svh", background: "var(--navy)" }}
-            aria-busy="true"
-          />
-        }
-      >
-        <ProjectsDealSection />
-      </Suspense>
+      <ProjectsDealSection />
 
       {/* ===== PROCESS ===== */}
       <section className="section section-alt" id="process">

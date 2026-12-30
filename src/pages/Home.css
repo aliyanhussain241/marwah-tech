@@ -130,9 +130,7 @@
   display: inline-block;
 }
 
-.service-card:hover .service-card__cta {
-  opacity: 0.8;
-}
+
 
 /* ===== WHY CARDS ===== */
 .why-card {

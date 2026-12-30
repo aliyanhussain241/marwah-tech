@@ -1,224 +1,24 @@
-.wa-widget-container {
+.btn.wa-float-btn {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  font-family: var(--font-body);
+  width: 52px;
+  height: 52px;
 }
 
-/* Tooltip Invitation */
-.wa-tooltip {
-  background: var(--navy);
-  color: var(--white);
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: 0 10px 25px rgba(7, 26, 47, 0.25);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 260px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  animation: float-subtle 3s ease-in-out infinite;
-}
+.wa-float-btn svg { width: 26px; height: 26px; }
 
-.wa-tooltip__close {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 12px;
-  line-height: 1;
-  padding: 2px;
-  transition: color 0.2s;
-}
-
-.wa-tooltip__close:hover {
-  color: var(--white);
-}
-
-/* Float Button */
-.wa-float-btn {
-  width: 60px;
-  height: 60px;
-  overflow: visible;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #25D366, #128C7E);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
-  position: relative;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-.wa-float-btn:hover {
-  transform: scale(1.08) translateY(-2px);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.55);
-}
-
-.wa-float-btn--active {
-  transform: rotate(10deg);
-}
-
-.wa-float-btn__pulse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 2px solid #25D366;
-  animation: wa-pulse 2s infinite;
-  pointer-events: none;
-}
-
-@keyframes wa-pulse {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(1.4); opacity: 0; }
-}
-
-/* Chat Popup Window */
-.wa-card {
-  width: 320px;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(7, 26, 47, 0.16);
-  border: 1px solid rgba(220, 230, 242, 0.8);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  margin-bottom: 4px;
-}
-
-.wa-card__header {
-  background: linear-gradient(135deg, #071A2F, #0d2b4a);
-  color: white;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.wa-card__avatar {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: white;
-  padding: 4px;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.wa-card__avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 50%;
-}
-
-.wa-card__online-dot {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #25D366;
-  border: 2px solid #071A2F;
-}
-
-.wa-card__header-info h4 {
-  font-size: 14px;
-  color: white;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
-.wa-card__header-info p {
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.wa-card__close {
-  margin-left: auto;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
-  padding: 4px;
-  transition: color 0.2s;
-}
-
-.wa-card__close:hover {
-  color: white;
-}
-
-.wa-card__body {
-  padding: 18px 16px;
-  background: #ECE5DD linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7));
-  min-height: 90px;
-}
-
-.wa-card__bubble {
-  background: white;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border-top-left-radius: 2px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: #1A2633;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-}
-
-.wa-card__time {
-  display: block;
-  font-size: 10.5px;
-  color: #8898AA;
-  text-align: right;
-  margin-top: 4px;
-}
-
-.wa-card__footer {
-  padding: 12px 16px;
-  background: white;
-  border-top: 1px solid var(--border);
-}
-
-.wa-card__send-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #25D366;
-  color: white;
-  padding: 11px 16px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 13.5px;
-  text-decoration: none;
-  transition: background 0.2s, transform 0.2s;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
-}
-
-.wa-card__send-btn:hover {
-  background: #20BD5A;
-  transform: translateY(-1px);
-}
-
-@media (max-width: 640px) {
-  .wa-widget-container {
-    bottom: 18px;
-    right: 18px;
+@media (max-width: 900px) {
+  .btn.wa-float-btn {
+    z-index: 1001;
+    top: 9px;
+    bottom: auto;
+    right: 76px;
+    width: 46px;
+    height: 46px;
   }
-  .wa-card {
-    width: calc(100vw - 36px);
-    max-width: 320px;
-  }
-  .wa-float-btn {
-    width: 54px;
-    height: 54px;
-  }
+}
+@media (max-width: 360px) {
+  .nav-brand__img { display: none; }
 }

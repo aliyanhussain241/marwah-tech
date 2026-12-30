@@ -25,9 +25,9 @@ export default function About() {
       {/* Hero */}
       <section className="about-hero">
         <div className="container" style={{ textAlign: "center" }}>
-          <span className="eyebrow fade-up">About Marwah Tech</span>
-          <h1 className="about-hero__title fade-up-1">Technology With a Real Purpose</h1>
-          <p className="about-hero__sub fade-up-2">
+          <span className="eyebrow">About Marwah Tech</span>
+          <h1 className="about-hero__title">Technology With a Real Purpose</h1>
+          <p className="about-hero__sub">
             Marwah Tech is a software and web development firm dedicated to helping modern businesses
             streamline operations, build digital trust, and automate manual routines.
           </p>

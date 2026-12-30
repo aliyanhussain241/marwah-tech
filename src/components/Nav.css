@@ -10,9 +10,7 @@
 }
 
 .nav-bar--scrolled {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
 }
 
 .nav-inner {
@@ -140,7 +138,7 @@
 }
 
 /* Mobile hamburger */
-.nav-hamburger {
+.nav-bar .nav-hamburger {
   display: none;
   margin-left: auto;
 }
@@ -256,7 +254,7 @@
     display: none;
   }
 
-  .nav-hamburger {
+  .nav-bar .nav-hamburger {
     display: flex;
   }
 }
