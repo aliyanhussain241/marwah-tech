@@ -1,3 +1,5 @@
+import { Menu, X } from "lucide-react";
+import Icon from "./ui/Icon";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
@@ -148,11 +150,7 @@ export default function Navbar() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           id="nav-hamburger"
         >
-          <span className="nav-hamburger__lines" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
+          <Icon icon={menuOpen ? X : Menu} />
         </Button>
       </div>
 

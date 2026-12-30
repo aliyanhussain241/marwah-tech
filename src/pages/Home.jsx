@@ -1,3 +1,8 @@
+import {
+  ArrowRight, Boxes, Check, CodeXml, Globe, Handshake, Layers, MousePointerClick,
+  PanelsTopLeft, Rocket, Search, SlidersHorizontal, TrendingUp, Workflow, X, Zap,
+} from "lucide-react";
+import Icon from "../components/ui/Icon";
 import { Link } from "react-router-dom";
 import ContainerScroll from "../components/ContainerScroll";
 import ProvablyHero from "../components/ProvablyHero/ProvablyHero";
@@ -8,51 +13,54 @@ import "./Home.css";
 const services = [
   {
     id: "s1",
-    icon: "🌐",
+    service: "website",
+    icon: Globe,
     num: "01",
     title: "Website Development",
     description:
       "Professional, responsive websites designed to establish your online presence, build customer trust and help your business grow.",
     features: ["Business Websites", "Corporate Websites", "Responsive Design", "Modern UI/UX", "Performance Optimization"],
-    cta: "Explore Website Solutions →",
+    cta: "Explore Website Solutions",
   },
   {
     id: "s2",
-    icon: "🖥️",
+    service: "erp",
+    icon: Boxes,
     num: "02",
     title: "Custom ERP Software",
     description:
       "Powerful business management systems that bring inventory, sales, billing, purchases, customers and reports together in one place.",
     features: ["Inventory Management", "Sales & Billing", "Purchase Management", "Customer Management", "Business Reports"],
-    cta: "Explore ERP Solutions →",
+    cta: "Explore ERP Solutions",
   },
   {
     id: "s3",
-    icon: "⚙️",
+    service: "automation",
+    icon: Workflow,
     num: "03",
     title: "Business Automation",
     description:
       "Replace repetitive manual processes with smart digital workflows that save time, reduce errors and improve business efficiency.",
     features: ["Workflow Automation", "Digital Records", "Automated Reports", "Process Optimization", "Custom Business Tools"],
-    cta: "Automate Your Business →",
+    cta: "Automate Your Business",
   },
 ];
 
 const whyCards = [
-  { num: "01", title: "Built for Your Workflow", text: "Your software should work the way your business works, not force you to change your habits." },
-  { num: "02", title: "Simple & Easy to Use", text: "Clean, intuitive interfaces designed for everyday business users and staff." },
-  { num: "03", title: "Scalable Architecture", text: "Future-proof digital technology built to grow alongside your expanding operations." },
-  { num: "04", title: "Long-Term Partnership", text: "Ongoing technical support and continuous enhancements to maximize your ROI." },
+  { icon: Workflow, num: "01", title: "Built for Your Workflow", text: "Your software should work the way your business works, not force you to change your habits." },
+  { icon: MousePointerClick, num: "02", title: "Simple & Easy to Use", text: "Clean, intuitive interfaces designed for everyday business users and staff." },
+  { icon: Layers, num: "03", title: "Scalable Architecture", text: "Future-proof digital technology built to grow alongside your expanding operations." },
+  { icon: Handshake, num: "04", title: "Long-Term Partnership", text: "Ongoing technical support and continuous enhancements to maximize your ROI." },
 ];
 
 const beforeItems = ["Manual Paper Records", "Scattered Excel Sheets", "Billing & Calculation Errors", "Repetitive Daily Routine"];
 const afterItems  = ["100% Centralized Cloud Data", "Automated Workflows & Invoicing", "Instant Real-Time Reports", "Total Operational Control"];
 
 const steps = [
-  { num: "01", title: "Discover", text: "We understand your specific business processes, current pain points and growth goals." },
-  { num: "02", title: "Plan & Design", text: "We wireframe intuitive workflows and define the optimal technical architecture." },
-  { num: "03", title: "Develop & Test", text: "We build, test and refine your web or software solution with modern precision." },
-  { num: "04", title: "Deploy & Support", text: "We launch smoothly and provide full onboarding, training and long-term support." },
+  { icon: Search, num: "01", title: "Discover", text: "We understand your specific business processes, current pain points and growth goals." },
+  { icon: PanelsTopLeft, num: "02", title: "Plan & Design", text: "We wireframe intuitive workflows and define the optimal technical architecture." },
+  { icon: CodeXml, num: "03", title: "Develop & Test", text: "We build, test and refine your web or software solution with modern precision." },
+  { icon: Rocket, num: "04", title: "Deploy & Support", text: "We launch smoothly and provide full onboarding, training and long-term support." },
 ];
 
 export default function Home() {
@@ -75,21 +83,21 @@ export default function Home() {
               </p>
               <div style={{ marginTop: 24 }}>
                 <Button as={Link} to="/about" variant="secondary" size="md">
-                  Learn More About Our Mission →
+                  Learn More About Our Mission <Icon icon={ArrowRight} />
                 </Button>
               </div>
             </div>
             <div className="intro__highlights">
               {[
-                { icon: "🎯", title: "Custom Solutions", text: "Software tailored precisely around your existing staff and workflows." },
-                { icon: "⚡", title: "Modern Technology", text: "Ultra-fast, secure and scalable cloud & desktop digital solutions." },
-                { icon: "📈", title: "Business Focused", text: "Proven systems that cut overhead, reduce human error and boost revenue." },
+                { icon: SlidersHorizontal, title: "Custom Solutions", text: "Software tailored precisely around your existing staff and workflows." },
+                { icon: Zap, title: "Modern Technology", text: "Ultra-fast, secure and scalable cloud & desktop digital solutions." },
+                { icon: TrendingUp, title: "Business Focused", text: "Proven systems that cut overhead, reduce human error and boost revenue." },
               ].map((h) => (
-                <div className="intro__highlight card" key={h.title}>
-                  <span className="intro__highlight-icon">{h.icon}</span>
+                <div className="card card--feature" key={h.title}>
+                  <Icon icon={h.icon} tile />
                   <div>
-                    <h4 style={{ fontSize: 16, marginBottom: 4 }}>{h.title}</h4>
-                    <p style={{ fontSize: 14 }}>{h.text}</p>
+                    <h3>{h.title}</h3>
+                    <p>{h.text}</p>
                   </div>
                 </div>
               ))}
@@ -108,21 +116,23 @@ export default function Home() {
           </div>
           <div className="services__grid">
             {services.map((s) => (
-              <div className="service-card card" key={s.id} id={`service-card-${s.id}`}>
-                <div className="service-card__header">
-                  <span className="service-card__num">{s.num}</span>
-                  <span className="service-card__icon">{s.icon}</span>
+              <div className="card card--service" key={s.id} id={`service-card-${s.id}`}>
+                <div className="card-head">
+                  <Icon icon={s.icon} tile />
+                  <span className="card-index">{s.num}</span>
                 </div>
-                <h3 className="service-card__title">{s.title}</h3>
-                <p className="service-card__desc">{s.description}</p>
-                <ul className="service-card__features">
+                <h3>{s.title}</h3>
+                <p>{s.description}</p>
+                <ul className="card-list">
                   {s.features.map((f) => (
                     <li key={f}>
-                      <span className="service-card__check">✓</span> {f}
+                      <Icon icon={Check} /> {f}
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="service-card__cta">{s.cta}</Link>
+                <Link to={"/contact?service=" + s.service} className="card-action">
+                  {s.cta} <Icon icon={ArrowRight} />
+                </Link>
               </div>
             ))}
           </div>
@@ -137,12 +147,15 @@ export default function Home() {
             <h2>Technology Built Around Your Business</h2>
             <p>We don't just build software. We understand the problem first, then create a practical digital solution around it.</p>
           </div>
-          <div className="grid-4">
+          <div className="card-grid">
             {whyCards.map((c) => (
-              <div className="why-card card" key={c.num} id={`why-card-${c.num}`}>
-                <span className="why-card__num">{c.num}</span>
-                <h3 className="why-card__title">{c.title}</h3>
-                <p className="why-card__text">{c.text}</p>
+              <div className="card card--feature" key={c.num} id={`why-card-${c.num}`}>
+                <Icon icon={c.icon} tile />
+                <div>
+                  <span className="card-index">{c.num}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -161,20 +174,20 @@ export default function Home() {
             </p>
           </div>
           <div className="before-after__comparison">
-            <div className="before-after__side before-after__side--before">
-              <h4>Before Marwah Tech</h4>
+            <div className="card">
+              <h3>Before Marwah Tech</h3>
               {beforeItems.map((item) => (
                 <div className="before-after__item" key={item}>
-                  <span className="before-after__x">✕</span> {item}
+                  <Icon icon={X} /> {item}
                 </div>
               ))}
             </div>
-            <div className="before-after__arrow">→</div>
-            <div className="before-after__side before-after__side--after">
-              <h4>After Marwah Tech</h4>
+            <div className="before-after__arrow"><Icon icon={ArrowRight} /></div>
+            <div className="card">
+              <h3>After Marwah Tech</h3>
               {afterItems.map((item) => (
                 <div className="before-after__item" key={item}>
-                  <span className="before-after__check">✓</span> {item}
+                  <Icon icon={Check} /> {item}
                 </div>
               ))}
             </div>
@@ -239,14 +252,14 @@ export default function Home() {
             <span className="eyebrow">How We Work</span>
             <h2>From Idea to Digital Solution</h2>
           </div>
-          <div className="process__steps">
-            {steps.map((s, i) => (
-              <div className="process__step" key={s.num} id={`process-step-${s.num}`}>
-                <div className="process__step-num">{s.num}</div>
-                {i < steps.length - 1 && <div className="process__connector" />}
-                <div className="process__step-content">
-                  <h3 className="process__step-title">{s.title}</h3>
-                  <p className="process__step-text">{s.text}</p>
+          <div className="card-grid">
+            {steps.map((s) => (
+              <div className="card card--feature" key={s.num} id={`process-step-${s.num}`}>
+                <Icon icon={s.icon} tile />
+                <div>
+                  <span className="card-index">{s.num}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
                 </div>
               </div>
             ))}
@@ -284,8 +297,8 @@ export default function Home() {
               View Our Projects
             </Button>
           </div>
-          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13.5, marginTop: 28, letterSpacing: "0.06em" }}>
-            Web Development • ERP Software • Business Automation
+          <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 13.5, marginTop: 28, letterSpacing: "0.06em" }}>
+            <span>Web Development</span>{" "}<span>ERP Software</span>{" "}<span>Business Automation</span>
           </p>
         </div>
       </section>

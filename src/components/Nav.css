@@ -94,14 +94,14 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  color: #10b981;
+  color: var(--primary);
   background: transparent;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .nav-wa-icon:hover {
   background: var(--bg);
-  color: #059669;
+  color: var(--primary);
 }
 
 .nav-cta {
@@ -143,36 +143,6 @@
   margin-left: auto;
 }
 
-.nav-hamburger__lines {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-
-.nav-hamburger__lines span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--navy);
-  border-radius: 2px;
-  transition: transform 150ms ease, opacity 150ms ease;
-}
-
-.nav-hamburger--open .nav-hamburger__lines span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.nav-hamburger--open .nav-hamburger__lines span:nth-child(2) {
-  opacity: 0;
-}
-
-.nav-hamburger--open .nav-hamburger__lines span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Mobile panel */
 .nav-mobile {
   position: absolute;
   top: var(--nav-h, 64px);
@@ -233,7 +203,7 @@
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--white);
-  color: #10b981;
+  color: var(--primary);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -262,7 +232,6 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-bar,
   .nav-link,
-  .nav-hamburger__lines span,
   .nav-mobile__link {
     transition: none;
   }

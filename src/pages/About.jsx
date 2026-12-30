@@ -1,22 +1,27 @@
+import {
+  Building2, Factory, Feather, Handshake, Lightbulb, PackageCheck, ShieldCheck,
+  Store, TrendingUp, Truck, Target, Eye,
+} from "lucide-react";
+import Icon from "../components/ui/Icon";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import Button from "../components/ui/Button";
 import "./About.css";
 
 const beliefs = [
-  { icon: "✦", title: "Simplicity", text: "Technology should make running your business easier, not more complicated." },
-  { icon: "⬡", title: "Engineering Quality", text: "Every website, database and software solution is built with obsessive attention to detail." },
-  { icon: "◈", title: "Practical Innovation", text: "We implement modern tech that actually solves day-to-day business bottlenecks." },
-  { icon: "⊕", title: "Long-term Partnership", text: "We grow with you, providing ongoing enhancements and reliable technical support." },
+  { icon: Feather, title: "Simplicity", text: "Technology should make running your business easier, not more complicated." },
+  { icon: ShieldCheck, title: "Engineering Quality", text: "Every website, database and software solution is built with obsessive attention to detail." },
+  { icon: Lightbulb, title: "Practical Innovation", text: "We implement modern tech that actually solves day-to-day business bottlenecks." },
+  { icon: Handshake, title: "Long-term Partnership", text: "We grow with you, providing ongoing enhancements and reliable technical support." },
 ];
 
 const clients = [
-  { icon: "🏪", label: "Retail Shops" },
-  { icon: "📦", label: "Traders" },
-  { icon: "🚚", label: "Distributors" },
-  { icon: "🏭", label: "Manufacturers" },
-  { icon: "🏢", label: "Offices" },
-  { icon: "📈", label: "Growing SMEs" },
+  { icon: Store, label: "Retail Shops" },
+  { icon: PackageCheck, label: "Traders" },
+  { icon: Truck, label: "Distributors" },
+  { icon: Factory, label: "Manufacturers" },
+  { icon: Building2, label: "Offices" },
+  { icon: TrendingUp, label: "Growing SMEs" },
 ];
 
 export default function About() {
@@ -52,20 +57,26 @@ export default function About() {
               </p>
             </div>
             <div className="about-story__cards">
-              <div className="about-mission card" id="mission-card">
-                <h3 className="about-mv__label">Our Mission</h3>
-                <p className="about-mv__text">
-                  To make high-grade digital technology and custom ERP systems accessible and practical for
-                  businesses of all sizes across Pakistan and worldwide.
-                </p>
-              </div>
-              <div className="about-vision card" id="vision-card">
-                <h3 className="about-mv__label">Our Vision</h3>
-                <p className="about-mv__text">
-                  To become the most reliable technology partner for businesses looking to
-                  modernize, automate operations and operate smarter.
-                </p>
-              </div>
+              <div className="card card--feature" id="mission-card">
+                  <Icon icon={Target} tile />
+                  <div>
+                    <h3>Our Mission</h3>
+                    <p>
+                      To make high-grade digital technology and custom ERP systems accessible and practical for
+                      businesses of all sizes across Pakistan and worldwide.
+                    </p>
+                  </div>
+                </div>
+              <div className="card card--feature" id="vision-card">
+                  <Icon icon={Eye} tile />
+                  <div>
+                    <h3>Our Vision</h3>
+                    <p>
+                      To become the most reliable technology partner for businesses looking to
+                      modernize, automate operations and operate smarter.
+                    </p>
+                  </div>
+                </div>
             </div>
           </div>
         </div>
@@ -78,12 +89,14 @@ export default function About() {
             <span className="eyebrow">Our Values</span>
             <h2>What Guides Our Work</h2>
           </div>
-          <Reveal className="grid-4">
+          <Reveal className="card-grid">
             {beliefs.map((b) => (
-              <div className="belief-card card" key={b.title} id={`belief-${b.title.toLowerCase().replace(/\s+/g, "-")}`}>
-                <span className="belief-card__icon">{b.icon}</span>
-                <h3 className="belief-card__title">{b.title}</h3>
-                <p className="belief-card__text">{b.text}</p>
+              <div className="card card--feature" key={b.title} id={`belief-${b.title.toLowerCase().replace(/\s+/g, "-")}`}>
+                <Icon icon={b.icon} tile />
+                <div>
+                  <h3>{b.title}</h3>
+                  <p>{b.text}</p>
+                </div>
               </div>
             ))}
           </Reveal>
@@ -100,8 +113,8 @@ export default function About() {
           <div className="clients-grid">
             {clients.map((c) => (
               <div className="client-chip card" key={c.label} id={`client-${c.label.toLowerCase().replace(/\s+/g, "-")}`}>
-                <span className="client-chip__icon">{c.icon}</span>
-                <span className="client-chip__label">{c.label}</span>
+                <Icon icon={c.icon} tile />
+                <h3>{c.label}</h3>
               </div>
             ))}
           </div>

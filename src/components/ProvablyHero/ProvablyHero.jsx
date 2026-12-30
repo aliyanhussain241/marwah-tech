@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import Icon from "../ui/Icon";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { projects } from "../../data/projects";
@@ -55,7 +57,7 @@ function ProjectStack() {
           <strong>{project.title}</strong>
         </span>
       </Link>
-      <Button variant="secondary" size="icon" aria-label="Next project" onClick={() => advance(1)}>→</Button>
+      <Button variant="secondary" size="icon" aria-label="Next project" onClick={() => advance(1)}><Icon icon={ArrowRight} /></Button>
     </div>
   );
 }

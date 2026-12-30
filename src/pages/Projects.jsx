@@ -44,7 +44,7 @@ export default function Projects() {
       </section>
       <div className="container projects-toolbar">
         <p role="status" aria-atomic="true">
-          {results.length} {results.length === 1 ? "project" : "projects"} · {active}
+          {results.length} {results.length === 1 ? "project" : "projects"} <span className="projects-category">{active}</span>
         </p>
         <div role="group" aria-label="Project view">
           {["Stack", "Grid"].map(name => (
@@ -59,11 +59,11 @@ export default function Projects() {
         ) : (
           <div className={"container projects-list projects-list--" + view}>
             {results.map(project => (
-              <Link key={project.slug} className="card projects-link" to={"/projects/" + project.slug}>
+              <Link key={project.slug} className="card card--link projects-link" to={"/projects/" + project.slug}>
                 <div className="projects-image"><ProjectCover project={project} width={1400} height={695} alt="" /></div>
                 <div className="projects-label">
                   <span>{project.categoryLabel}</span>
-                  <h2>{project.title}</h2>
+                  <h3>{project.title}</h3>
                 </div>
               </Link>
             ))}

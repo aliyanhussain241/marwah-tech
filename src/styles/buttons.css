@@ -93,7 +93,8 @@
 }
 
 /* ===== VARIANTS ===== */
-.btn-primary {
+.btn-primary,
+.btn-whatsapp {
   --btn-fg: #ffffff;
   --btn-bg: linear-gradient(180deg, #104ec5 0%, #0b46ba 100%);
   --btn-shadow:
@@ -124,14 +125,6 @@
     0 6px 16px rgba(7, 26, 47, 0.08);
 }
 
-.btn-whatsapp {
-  --btn-fg: #ffffff;
-  --btn-bg: linear-gradient(180deg, #086235 0%, #075e2f 100%);
-  --btn-shadow:
-    0 10px 24px -8px rgba(11, 122, 62, 0.5),
-    0 2px 6px rgba(7, 26, 47, 0.14);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
-}
 
 .btn-on-dark {
   --btn-fg: #ffffff;

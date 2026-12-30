@@ -14,10 +14,7 @@
   font-size: clamp(64px, 12vw, 112px);
   line-height: 1;
   margin-bottom: 12px;
-  background: linear-gradient(135deg, var(--navy), var(--blue), var(--cyan));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--primary);
 }
 
 .not-found__title {

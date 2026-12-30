@@ -7,7 +7,7 @@
   height: 52px;
 }
 
-.wa-float-btn svg { width: 26px; height: 26px; }
+
 
 @media (max-width: 900px) {
   .btn.wa-float-btn {

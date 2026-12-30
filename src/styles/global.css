@@ -1,5 +1,6 @@
 /* ===== DESIGN TOKENS ===== */
 :root {
+  --primary: #124cba;
   --navy:        #071A2F;
   --navy-mid:    #0d2b4a;
   --blue:        #1769FF;
@@ -114,19 +115,93 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   line-height: 1.75;
 }
 
-/* ===== CARDS & GLASSMORPHISM ===== */
-.card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+.ui-icon { flex: none; vertical-align: middle; }
+.icon-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: rgb(18 76 186 / 8%);
+  color: var(--primary);
+  border-radius: 8px;
 }
 
-a.card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-4px);
-  border-color: #C8D8EE;
+/* ===== CARDS & GLASSMORPHISM ===== */
+.card {
+  min-width: 0;
+  padding: 28px;
+  background: white;
+  border: 1px solid #dce3eb;
+  border-radius: 16px;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.card h3 {
+  font: 600 20px/28px var(--font-display);
+  letter-spacing: -.02em;
+}
+
+.card--feature {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+}
+
+.card--feature h3 + p { margin-top: 8px; }
+.card--feature p, .card--service p, .card-list, .card-description {
+  font: 400 16px/24px var(--font-body);
+  color: #475569;
+}
+
+.card--service {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card--service h3 { font-size: 24px; line-height: 32px; }
+
+.card-head, .card-row, .card-list li, .card-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-head { justify-content: space-between; }
+.card-index { font: 500 14px/20px var(--font-body); font-variant-numeric: tabular-nums; color: #475569; }
+.card-list { display: grid; list-style: none; gap: 8px; }
+.card-list li { align-items: flex-start; }
+.card-list .ui-icon { margin-top: 1px; color: var(--primary); }
+.card-action {
+  min-height: 44px;
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--primary);
+  font-weight: 600;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-action .ui-icon { transition: transform 150ms ease-out; }
+  .card-action:hover .ui-icon { transform: translateX(2px); }
+}
+
+.card--link { transition: border-color 150ms ease-out; }
+.card--link:is(:hover, :focus-visible) { border-color: var(--primary); }
+.card--link:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 16px; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .card { padding: 24px; }
+  .card-grid { gap: 16px; }
+}
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .glass-card {
@@ -197,7 +272,6 @@ select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce), (any-pointer: coarse), (max-width: 1023px) {
-  a.card:hover { transform: none; }
   .card { transition: none; }
 }
 

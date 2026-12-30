@@ -41,83 +41,16 @@
   gap: 20px;
 }
 
-.about-mission, .about-vision {
-  padding: 28px 26px;
-}
-
-.about-mission {
-  border-top: 3px solid var(--blue);
-}
-
-.about-vision {
-  border-top: 3px solid var(--cyan);
-}
-
-.about-mv__label {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.about-mv__text {
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* Belief cards */
-.belief-card {
-  padding: 28px 24px;
-  text-align: center;
-}
-
-.belief-card__icon {
-  font-size: 28px;
-  color: var(--blue);
-  display: block;
-  margin-bottom: 14px;
-}
-
-.belief-card__title {
-  font-size: 17px;
-  margin-bottom: 10px;
-}
-
-.belief-card__text {
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-/* Clients grid */
 .clients-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 16px;
-  justify-content: center;
   margin-bottom: 32px;
 }
-
-.client-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 22px 28px;
-  min-width: 130px;
-  text-align: center;
-}
-
-.client-chip__icon {
-  font-size: 32px;
-}
-
-.client-chip__label {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--navy);
+.client-chip { display: flex; align-items: center; gap: 16px; }
+@media (max-width: 960px) {
+  .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .clients-desc {
@@ -138,5 +71,5 @@
 }
 
 @media (max-width: 640px) {
-  .client-chip { min-width: 100px; padding: 18px 20px; }
+  .clients-grid { grid-template-columns: 1fr; }
 }

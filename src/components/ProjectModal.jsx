@@ -1,3 +1,5 @@
+import { ArrowRight, CircleCheck, Clock, MessageCircle, X } from "lucide-react";
+import Icon from "./ui/Icon";
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Button from "./ui/Button";
@@ -20,7 +22,7 @@ export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   const waInquiryMsg = encodeURIComponent(
-    `Hello Marwah Tech! 👋 I am interested in a project similar to "${project.title}" (${project.categoryLabel || project.category || "Custom Solution"}). Could we discuss this?`
+    `Hello Marwah Tech! I am interested in a project similar to "${project.title}" (${project.categoryLabel || project.category || "Custom Solution"}). Could we discuss this?`
   );
   const waUrl = `https://wa.me/923063005212?text=${waInquiryMsg}`;
 
@@ -33,7 +35,7 @@ export default function ProjectModal({ project, onClose }) {
       aria-labelledby="modal-project-title"
     >
       <div
-        className="project-modal__content glass-card"
+        className="project-modal__content card"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -44,7 +46,7 @@ export default function ProjectModal({ project, onClose }) {
           onClick={onClose}
           aria-label="Close modal"
         >
-          ✕
+          <Icon icon={X} />
         </Button>
 
         {/* Modal Top / Banner Preview */}
@@ -66,7 +68,7 @@ export default function ProjectModal({ project, onClose }) {
             </span>
             {project.status && (
               <span className={`project-modal__status project-modal__status--${project.status.toLowerCase().replace(/\s+/g, "-")}`}>
-                ● {project.status}
+                <Icon icon={project.status === "LIVE" ? CircleCheck : Clock} /> {project.status}
               </span>
             )}
           </div>
@@ -80,7 +82,7 @@ export default function ProjectModal({ project, onClose }) {
           {/* Tech Stack */}
           {project.tech && project.tech.length > 0 && (
             <div className="project-modal__section">
-              <h4 className="project-modal__section-title">Technologies & Capabilities</h4>
+              <h3 className="project-modal__section-title">Technologies & Capabilities</h3>
               <div className="project-modal__tags">
                 {project.tech.map((t) => (
                   <span key={t} className="project-modal__tag">
@@ -101,7 +103,7 @@ export default function ProjectModal({ project, onClose }) {
                 variant="primary"
                 size="sm"
               >
-                Full Case Study →
+                Full Case Study <Icon icon={ArrowRight} />
               </Button>
             )}
 
@@ -114,7 +116,7 @@ export default function ProjectModal({ project, onClose }) {
                 variant="secondary"
                 size="sm"
               >
-                Visit Live Site ↗
+                Visit Live Site <Icon icon={ArrowRight} />
               </Button>
             )}
 
@@ -126,9 +128,7 @@ export default function ProjectModal({ project, onClose }) {
               variant="whatsapp"
               size="sm"
             >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.353.101.173.449.741.964 1.2 1.002.894 1.341.97 1.531 1.058.19.088.301.073.414-.058.113-.13.483-.563.612-.756.13-.193.26-.162.433-.098.173.064 1.098.518 1.286.612.188.094.314.141.36.219.046.078.046.452-.098.857z" />
-              </svg>
+              <Icon icon={MessageCircle} />
               Inquire via WhatsApp
             </Button>
 

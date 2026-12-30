@@ -103,10 +103,7 @@
   padding: 0 28px;
 }
 
-.cf-pill__icon {
-  color: var(--cyan);
-  flex-shrink: 0;
-}
+
 
 .cf-pill--secondary {
   padding: 0 20px;
@@ -154,15 +151,6 @@
   padding: 0;
   color: rgba(255, 255, 255, 0.78);
 }
-
-.cf-back-top__icon {
-  transition: transform 0.25s var(--ease);
-}
-
-.cf-back-top:hover .cf-back-top__icon {
-  transform: translateY(-2px);
-}
-
 
 @media (max-width: 899px) {
   .cf-bottom { flex-direction: column; text-align: center; }

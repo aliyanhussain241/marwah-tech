@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowRight, Check, CircleCheck, Clock, PanelsTopLeft } from "lucide-react";
+import Icon from "../components/ui/Icon";
 import { useParams, Link } from "react-router-dom";
 import { projects } from "../data/projects";
 import ProjectCover from "../components/ProjectCover";
@@ -44,7 +46,7 @@ export default function ProjectDetail() {
     <section className="section project-detail">
       <div className="container">
         <Link to="/projects" className="back-link">
-          ← All Projects
+          <Icon icon={ArrowLeft} /> All Projects
         </Link>
 
         <div className="detail-head">
@@ -58,7 +60,7 @@ export default function ProjectDetail() {
                   .toLowerCase()
                   .replace(/\s+/g, "-")}`}
               >
-                <i />
+                <Icon icon={project.status === "LIVE" ? CircleCheck : Clock} />
                 {project.status}
               </span>
             )}
@@ -71,11 +73,7 @@ export default function ProjectDetail() {
 
         <div className="detail-preview card">
           <div className="detail-browser-bar">
-            <span className="detail-browser-dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
+            <Icon icon={PanelsTopLeft} />
             <span className="detail-browser-url">
               {project.liveUrl || `marwahtech.com/projects/${project.slug}`}
             </span>
@@ -122,7 +120,7 @@ export default function ProjectDetail() {
             <h3 className="detail-heading-sm">Technologies & Capabilities</h3>
             <ul className="stack-list">
               {project.tech.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}><Icon icon={Check} /> {item}</li>
               ))}
             </ul>
             {project.liveUrl && (
@@ -134,23 +132,23 @@ export default function ProjectDetail() {
                 variant="primary"
                 className="detail-live-link"
               >
-                Visit Live Site ↗
+                Visit Live Site <Icon icon={ArrowRight} />
               </Button>
             )}
           </aside>
         </div>
 
         <nav className="detail-pagination" aria-label="Project navigation">
-          <Link to={`/projects/${prevProject.slug}`} className="detail-page-card card">
-            <span className="detail-page-card__dir">← Previous Project</span>
-            <strong className="detail-page-card__title">{prevProject.title}</strong>
+          <Link to={`/projects/${prevProject.slug}`} className="detail-page-card card card--link">
+            <span className="detail-page-card__dir"><Icon icon={ArrowLeft} /> Previous Project</span>
+            <h3>{prevProject.title}</h3>
           </Link>
           <Link
             to={`/projects/${nextProject.slug}`}
-            className="detail-page-card detail-page-card--next card"
+            className="detail-page-card detail-page-card--next card card--link"
           >
-            <span className="detail-page-card__dir">Next Project →</span>
-            <strong className="detail-page-card__title">{nextProject.title}</strong>
+            <span className="detail-page-card__dir">Next Project <Icon icon={ArrowRight} /></span>
+            <h3>{nextProject.title}</h3>
           </Link>
         </nav>
       </div>

@@ -1,7 +1,15 @@
+import { ArrowRight, Check, Mail, MapPin, MessageCircle, Minus, Phone, Plus } from "lucide-react";
+import Icon from "../components/ui/Icon";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Button from "../components/ui/Button";
 import "./Contact.css";
+
+const services = new Map([
+  ["website", "Website Development"],
+  ["erp", "Custom ERP Software"],
+  ["automation", "Business Workflow Automation"],
+]);
 
 const faqs = [
   {
@@ -18,7 +26,7 @@ const faqs = [
   },
   {
     q: "How does the payment and project delivery work?",
-    a: "We work with clear milestones: Discovery & Scope → Prototype / Design Approval → Development & Testing → Final Handover & Staff Training.",
+    a: <>We work with clear milestones: Discovery & Scope <Icon icon={ArrowRight} /> Prototype / Design Approval <Icon icon={ArrowRight} /> Development & Testing <Icon icon={ArrowRight} /> Final Handover & Staff Training.</>,
   },
   {
     q: "Can we get support after the project is launched?",
@@ -31,6 +39,12 @@ const faqs = [
 ];
 
 export default function Contact() {
+  const [params] = useSearchParams();
+  const service = services.get(params.get("service")) ?? services.get("website");
+  return <ContactContent key={service} initialService={service} />;
+}
+
+function ContactContent({ initialService }) {
   const [openFaq, setOpenFaq] = useState(0); // Open first FAQ by default
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -40,7 +54,7 @@ export default function Contact() {
     email: "",
     phone: "",
     business: "",
-    service: "Website Development",
+    service: initialService,
     message: "",
     website: "", // Honeypot
   });
@@ -92,7 +106,7 @@ export default function Contact() {
       email: "",
       phone: "",
       business: "",
-      service: "Website Development",
+      service: initialService,
       message: "",
       website: "",
     });
@@ -128,7 +142,7 @@ export default function Contact() {
               {submitted ? (
                 <div className="contact-success" id="contact-success">
                   <div className="contact-success__icon-wrap">
-                    <span className="contact-success__icon">✓</span>
+                    <Icon icon={Check} />
                   </div>
                   <h3>Message Sent!</h3>
                   <p>
@@ -143,9 +157,7 @@ export default function Contact() {
                       variant="whatsapp"
                       id="wa-direct-send-inquiry"
                     >
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.353.101.173.449.741.964 1.2 1.002.894 1.341.97 1.531 1.058.19.088.301.073.414-.058.113-.13.483-.563.612-.756.13-.193.26-.162.433-.098.173.064 1.098.518 1.286.612.188.094.314.141.36.219.046.078.046.452-.098.857z" />
-                      </svg>
+                      <Icon icon={MessageCircle} />
                       Open in WhatsApp (Instant)
                     </Button>
                     <Button
@@ -181,7 +193,7 @@ export default function Contact() {
                         rel="noopener noreferrer"
                         className="contact-error__wa"
                       >
-                        Send via WhatsApp instead →
+                        Send via WhatsApp instead <Icon icon={ArrowRight} />
                       </a>
                     </div>
                   )}
@@ -276,7 +288,7 @@ export default function Contact() {
                       id="contact-submit"
                       disabled={submitting}
                     >
-                      {submitting ? "Sending..." : "Send Message →"}
+                      {submitting ? "Sending..." : <>Send Message <Icon icon={ArrowRight} /></>}
                     </Button>
                     <Button
                       as="a"
@@ -286,9 +298,7 @@ export default function Contact() {
                       variant="whatsapp"
                       id="contact-quick-wa"
                     >
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.353.101.173.449.741.964 1.2 1.002.894 1.341.97 1.531 1.058.19.088.301.073.414-.058.113-.13.483-.563.612-.756.13-.193.26-.162.433-.098.173.064 1.098.518 1.286.612.188.094.314.141.36.219.046.078.046.452-.098.857z" />
-                      </svg>
+                      <Icon icon={MessageCircle} />
                       Quick WhatsApp Inquiry
                     </Button>
                   </div>
@@ -298,32 +308,32 @@ export default function Contact() {
 
             {/* Info Cards & FAQ */}
             <div className="contact-info">
-              <h2 className="contact-info__title">Direct Channels</h2>
+              <h2 className="contact-info__title card-row"><Icon icon={MapPin} tile />Direct Channels</h2>
               <p className="contact-info__sub">
                 Prefer to talk directly? Reach out through any of our channels below.
               </p>
 
               <div className="contact-info__cards">
-                <a href="https://wa.me/923063005212" target="_blank" rel="noreferrer" className="contact-info__card card" id="contact-wa-direct">
-                  <span className="contact-info__icon" style={{ background: "#E6FBF0", color: "#10B981" }}>💬</span>
+                <a href="https://wa.me/923063005212" target="_blank" rel="noreferrer" className="card card--feature card--link" id="contact-wa-direct">
+                  <Icon icon={MessageCircle} tile />
                   <div>
-                    <p className="contact-info__label">WhatsApp</p>
+                    <h3>WhatsApp</h3>
                     <p className="contact-info__value">+92 306 3005212</p>
                   </div>
                 </a>
 
-                <a href="tel:+923063005212" className="contact-info__card card" id="contact-phone">
-                  <span className="contact-info__icon" style={{ background: "var(--blue-pale)", color: "var(--blue)" }}>📞</span>
+                <a href="tel:+923063005212" className="card card--feature card--link" id="contact-phone">
+                  <Icon icon={Phone} tile />
                   <div>
-                    <p className="contact-info__label">Direct Call</p>
+                    <h3>Direct Call</h3>
                     <p className="contact-info__value">+92 306 3005212</p>
                   </div>
                 </a>
 
-                <a href="mailto:info@marwahtech.io" className="contact-info__card card" id="contact-email">
-                  <span className="contact-info__icon" style={{ background: "#F5F3FF", color: "#8B5CF6" }}>✉️</span>
+                <a href="mailto:info@marwahtech.io" className="card card--feature card--link" id="contact-email">
+                  <Icon icon={Mail} tile />
                   <div>
-                    <p className="contact-info__label">Official Email</p>
+                    <h3>Official Email</h3>
                     <p className="contact-info__value">info@marwahtech.io</p>
                   </div>
                 </a>
@@ -340,7 +350,7 @@ export default function Contact() {
                       aria-expanded={openFaq === i}
                     >
                       <span>{f.q}</span>
-                      <span className="faq__arrow">{openFaq === i ? "−" : "+"}</span>
+                      <Icon icon={openFaq === i ? Minus : Plus} />
                     </button>
                     {openFaq === i && <p className="faq__answer">{f.a}</p>}
                   </div>
